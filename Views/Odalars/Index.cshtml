@@ -1,0 +1,71 @@
+﻿@model IEnumerable<OtelRezervasyonProject.Models.Odalars>
+
+@{
+    ViewData["Title"] = "Tüm Odalar";
+}
+
+<div class="container py-5">
+    <div class="text-center mb-5">
+        <h2 class="fw-bold display-5">Konforlu Odalarımız</h2>
+        <p class="text-muted lead">Size en uygun odayı seçin ve tatilin tadını çıkarın</p>
+    </div>
+
+    <div class="row g-4">
+        @foreach (var item in Model)
+        {
+            <div class="col-md-6 col-lg-4">
+                <div class="card border-0 shadow-sm rounded-4 h-100 overflow-hidden card-hover-effect">
+                    <div class="position-relative">
+                        <img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=800&q=80"
+                             class="card-img-top" alt="Oda Resmi" style="height: 250px; object-fit: cover;">
+                        <span class="badge bg-white text-dark position-absolute top-0 end-0 m-3 py-2 px-3 rounded-pill shadow-sm fw-bold">
+                            @item.Fiyat.ToString("C2") / Gece
+                        </span>
+                    </div>
+
+                    <div class="card-body p-4 d-flex flex-column">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <small class="text-uppercase text-primary fw-bold">
+                                @(item.Otel?.Sehir?.SehirAd ?? "Şehir Bilgisi Yok")
+                            </small>
+                            <div class="d-flex text-warning small">
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                            </div>
+                        </div>
+
+                        <h5 class="card-title fw-bold mb-1">
+                            @(item.Otel?.OtelAd ?? "Otel Adı Yok")
+                        </h5>
+                        <p class="text-muted small mb-3">Oda No: @item.OdaNo</p>
+
+                        <div class="mt-auto">
+                            <div class="d-flex justify-content-between align-items-center border-top pt-3">
+                                <span class="text-muted small">
+                                    <i class="bi bi-people-fill me-1"></i> @item.Kapasite Kişilik
+                                </span>
+                                <a href="/Odalars/Details/@item.Id" class="btn btn-outline-primary rounded-pill btn-sm px-4 fw-bold stretched-link">
+                                    İncele & Rezerve Et
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+<style>
+    .card-hover-effect {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+        .card-hover-effect:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1) !important;
+        }
+</style>

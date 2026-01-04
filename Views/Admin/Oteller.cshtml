@@ -1,0 +1,41 @@
+﻿@model IEnumerable<OtelRezervasyonProject.Models.Oteller>
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Otel Yönetimi";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold"><i class="bi bi-building me-2"></i>Otel Listesi</h2>
+    <a href="/Admin/OtelEkle" class="btn btn-primary rounded-pill px-4 shadow-sm">
+        <i class="bi bi-plus-lg"></i> Yeni Otel Ekle
+    </a>
+</div>
+
+<div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+    <table class="table table-hover align-middle mb-0">
+        <thead class="bg-light">
+            <tr>
+                <th class="ps-4">ID</th>
+                <th>Otel Adı</th>
+                <th>Şehir</th>
+                <th class="text-center">İşlemler</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td class="ps-4 text-muted">#@item.Id</td>
+                    <td class="fw-bold">@item.OtelAd</td>
+                    <td><span class="badge bg-secondary">@item.Sehir?.SehirAd</span></td>
+                    <td class="text-center">
+                        <a href="/Admin/OtelSil/@item.Id" class="btn btn-outline-danger btn-sm rounded-pill px-3"
+                           onclick="return confirm('Bu oteli silmek istediğinize emin misiniz?')">
+                            <i class="bi bi-trash"></i> Sil
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

@@ -1,0 +1,139 @@
+is_global = true
+build_property.TargetFramework = net8.0
+build_property.TargetFramework = net8.0
+build_property.TargetPlatformMinVersion = 
+build_property.TargetPlatformMinVersion = 
+build_property.UsingMicrosoftNETSdkWeb = true
+build_property.UsingMicrosoftNETSdkWeb = true
+build_property.ProjectTypeGuids = 
+build_property.ProjectTypeGuids = 
+build_property.InvariantGlobalization = 
+build_property.InvariantGlobalization = 
+build_property.PlatformNeutralAssembly = 
+build_property.PlatformNeutralAssembly = 
+build_property.EnforceExtendedAnalyzerRules = 
+build_property.EnforceExtendedAnalyzerRules = 
+build_property._SupportedPlatformList = Linux,macOS,Windows
+build_property._SupportedPlatformList = Linux,macOS,Windows
+build_property.TargetFrameworkIdentifier = .NETCoreApp
+build_property.TargetFrameworkVersion = v8.0
+build_property.RootNamespace = OtelRezervasyonProject
+build_property.RootNamespace = OtelRezervasyonProject
+build_property.ProjectDir = C:\Users\99ene\source\repos\OtelRezervasyonProject\OtelRezervasyonProject\
+build_property.EnableComHosting = 
+build_property.EnableGeneratedComInterfaceComImportInterop = 
+build_property.RazorLangVersion = 8.0
+build_property.SupportLocalizedComponentNames = 
+build_property.GenerateRazorMetadataSourceChecksumAttributes = 
+build_property.MSBuildProjectDirectory = C:\Users\99ene\source\repos\OtelRezervasyonProject\OtelRezervasyonProject
+build_property._RazorSourceGeneratorDebug = 
+build_property.EffectiveAnalysisLevelStyle = 8.0
+build_property.EnableCodeStyleSeverity = 
+
+[C:/Users/99ene/source/repos/OtelRezervasyonProject/OtelRezervasyonProject/Views/Account/Login.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWNjb3VudFxMb2dpbi5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/99ene/source/repos/OtelRezervasyonProject/OtelRezervasyonProject/Views/Account/Profile.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWNjb3VudFxQcm9maWxlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/99ene/source/repos/OtelRezervasyonProject/OtelRezervasyonProject/Views/Account/Register.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWNjb3VudFxSZWdpc3Rlci5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/99ene/source/repos/OtelRezervasyonProject/OtelRezervasyonProject/Views/Admin/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/99ene/source/repos/OtelRezervasyonProject/OtelRezervasyonProject/Views/Admin/Loglar.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cTG9nbGFyLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/99ene/source/repos/OtelRezervasyonProject/OtelRezervasyonProject/Views/Admin/OdaEkle.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cT2RhRWtsZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/99ene/source/repos/OtelRezervasyonProject/OtelRezervasyonProject/Views/Admin/Odalar.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cT2RhbGFyLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/99ene/source/repos/OtelRezervasyonProject/OtelRezervasyonProject/Views/Admin/OdalariYonet.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cT2RhbGFyaVlvbmV0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/99ene/source/repos/OtelRezervasyonProject/OtelRezervasyonProject/Views/Admin/OtelEkle.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cT3RlbEVrbGUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/99ene/source/repos/OtelRezervasyonProject/OtelRezervasyonProject/Views/Admin/Oteller.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cT3RlbGxlci5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/99ene/source/repos/OtelRezervasyonProject/OtelRezervasyonProject/Views/Admin/Rezervasyonlar.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cUmV6ZXJ2YXN5b25sYXIuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/99ene/source/repos/OtelRezervasyonProject/OtelRezervasyonProject/Views/Home/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/99ene/source/repos/OtelRezervasyonProject/OtelRezervasyonProject/Views/Home/Privacy.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxQcml2YWN5LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/99ene/source/repos/OtelRezervasyonProject/OtelRezervasyonProject/Views/Odalars/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcT2RhbGFyc1xDcmVhdGUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/99ene/source/repos/OtelRezervasyonProject/OtelRezervasyonProject/Views/Odalars/Delete.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcT2RhbGFyc1xEZWxldGUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/99ene/source/repos/OtelRezervasyonProject/OtelRezervasyonProject/Views/Odalars/Details.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcT2RhbGFyc1xEZXRhaWxzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/99ene/source/repos/OtelRezervasyonProject/OtelRezervasyonProject/Views/Odalars/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcT2RhbGFyc1xFZGl0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/99ene/source/repos/OtelRezervasyonProject/OtelRezervasyonProject/Views/Odalars/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcT2RhbGFyc1xJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/99ene/source/repos/OtelRezervasyonProject/OtelRezervasyonProject/Views/Odalars/Odeme.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcT2RhbGFyc1xPZGVtZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/99ene/source/repos/OtelRezervasyonProject/OtelRezervasyonProject/Views/Odalars/OdemeBasarili.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcT2RhbGFyc1xPZGVtZUJhc2FyaWxpLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/99ene/source/repos/OtelRezervasyonProject/OtelRezervasyonProject/Views/Odalars/OtelOdalar.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcT2RhbGFyc1xPdGVsT2RhbGFyLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/99ene/source/repos/OtelRezervasyonProject/OtelRezervasyonProject/Views/Shared/Error.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXEVycm9yLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/99ene/source/repos/OtelRezervasyonProject/OtelRezervasyonProject/Views/Shared/_ValidationScriptsPartial.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9WYWxpZGF0aW9uU2NyaXB0c1BhcnRpYWwuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/99ene/source/repos/OtelRezervasyonProject/OtelRezervasyonProject/Views/_ViewImports.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdJbXBvcnRzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/99ene/source/repos/OtelRezervasyonProject/OtelRezervasyonProject/Views/_ViewStart.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdTdGFydC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/99ene/source/repos/OtelRezervasyonProject/OtelRezervasyonProject/Views/Shared/_AdminLayout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9BZG1pbkxheW91dC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = b-g4n3qy1iif
+
+[C:/Users/99ene/source/repos/OtelRezervasyonProject/OtelRezervasyonProject/Views/Shared/_Layout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9MYXlvdXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = b-bf46001287

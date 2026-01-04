@@ -1,0 +1,38 @@
+﻿@model IEnumerable<OtelRezervasyonProject.Models.Odalars>
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between mb-3">
+        <h2>Oda Yönetimi</h2>
+        <a asp-action="OdaEkle" class="btn btn-success">+ Yeni Oda Ekle</a>
+    </div>
+
+    <table class="table table-striped border">
+        <thead class="table-dark">
+            <tr>
+                <th>Oda No</th>
+                <th>Tip</th>
+                <th>Kapasite</th>
+                <th>Durum</th>
+                <th>İşlem</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.OdaNo</td>
+                    <td>@item.OdaTip?.TipAd</td>
+                    <td>@item.Kapasite Kişi</td>
+                    <td>
+                        <span class="badge @(item.Durum == true ? "bg-success" : "bg-danger")">
+                            @(item.Durum == true ? "Müsait" : "Dolu")
+                        </span>
+                    </td>
+                    <td>
+                        <button class="btn btn-sm btn-primary">Düzenle</button>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

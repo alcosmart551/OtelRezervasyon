@@ -1,0 +1,102 @@
+﻿@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Yönetim Paneli";
+}
+
+<div class="container-fluid py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold text-dark">Yönetim Paneli</h2>
+            <p class="text-muted">Sistem durumunu ve istatistikleri buradan takip edebilirsiniz.</p>
+        </div>
+        <span class="badge bg-primary fs-6 p-2 rounded-pill">Admin Modu</span>
+    </div>
+
+    <div class="row g-4 mb-5">
+        <div class="col-md-6 col-lg-3">
+            <div class="card border-0 shadow-sm rounded-4 h-100 bg-primary text-white">
+                <div class="card-body p-4">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="text-white-50 text-uppercase mb-2">Toplam Otel</h6>
+                            <h2 class="fw-bold display-6 mb-0">@ViewBag.OtelSayisi</h2>
+                        </div>
+                        <div class="bg-white bg-opacity-25 p-3 rounded-circle">
+                            <i class="bi bi-building fs-3"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+            <div class="card border-0 shadow-sm rounded-4 h-100 bg-success text-white">
+                <div class="card-body p-4">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="text-white-50 text-uppercase mb-2">Toplam Oda</h6>
+                            <h2 class="fw-bold display-6 mb-0">@ViewBag.OdaSayisi</h2>
+                        </div>
+                        <div class="bg-white bg-opacity-25 p-3 rounded-circle">
+                            <i class="bi bi-door-open fs-3"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+            <div class="card border-0 shadow-sm rounded-4 h-100 bg-warning text-dark">
+                <div class="card-body p-4">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="text-dark-50 text-uppercase mb-2">Aktif Rezervasyon</h6>
+                            <h2 class="fw-bold display-6 mb-0">@ViewBag.RezervasyonSayisi</h2>
+                        </div>
+                        <div class="bg-white bg-opacity-25 p-3 rounded-circle">
+                            <i class="bi bi-calendar-check fs-3"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+            <div class="card border-0 shadow-sm rounded-4 h-100 bg-danger text-white">
+                <div class="card-body p-4">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="text-white-50 text-uppercase mb-2">Silinen Kayıtlar</h6>
+                            <h2 class="fw-bold display-6 mb-0">@ViewBag.LogSayisi</h2>
+                        </div>
+                        <div class="bg-white bg-opacity-25 p-3 rounded-circle">
+                            <i class="bi bi-shield-exclamation fs-3"></i>
+                        </div>
+                    </div>
+                    <a href="/Admin/Loglar" class="btn btn-sm btn-light text-danger w-100 mt-3 fw-bold rounded-pill">
+                        Logları İncele <i class="bi bi-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <h4 class="fw-bold mb-3">Hızlı İşlemler</h4>
+    <div class="row g-3">
+        <div class="col-md-4">
+            <a href="/Admin/OtelEkle" class="btn btn-outline-primary w-100 py-3 rounded-4 shadow-sm border-2 fw-bold h-100 d-flex align-items-center justify-content-center gap-2">
+                <i class="bi bi-plus-circle fs-4"></i> Yeni Otel Ekle
+            </a>
+        </div>
+        <div class="col-md-4">
+            <a href="/Admin/OdaEkle" class="btn btn-outline-success w-100 py-3 rounded-4 shadow-sm border-2 fw-bold h-100 d-flex align-items-center justify-content-center gap-2">
+                <i class="bi bi-plus-square fs-4"></i> Yeni Oda Tanımla
+            </a>
+        </div>
+        <div class="col-md-4">
+            <a href="/Admin/Loglar" class="btn btn-outline-danger w-100 py-3 rounded-4 shadow-sm border-2 fw-bold h-100 d-flex align-items-center justify-content-center gap-2">
+                <i class="bi bi-journal-text fs-4"></i> Sistem Geçmişi (Log)
+            </a>
+        </div>
+    </div>
+</div>

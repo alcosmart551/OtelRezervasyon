@@ -1,0 +1,137 @@
+﻿@model OtelRezervasyonProject.Models.Odalars
+@using Microsoft.AspNetCore.Http
+@{
+    ViewData["Title"] = "Oda Detayı";
+}
+
+<div class="container py-5">
+    <div class="row g-4">
+        <div class="col-lg-7">
+            <div class="card border-0 shadow-sm rounded-4 overflow-hidden mb-4">
+                <img src="@(Model.ResimUrl ?? "https://images.unsplash.com/photo-1566073771259-6a8506099945?w=1200")"
+                     class="img-fluid" style="height: 400px; object-fit: cover;"
+                     onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1566073771259-6a8506099945?w=1200';">
+
+                <div class="card-body p-4">
+                    <h2 class="fw-bold">@(Model.Otel?.OtelAd ?? "Otel Adı")</h2>
+                    <span class="badge bg-primary fs-6 mb-3">Oda No: @Model.OdaNo</span>
+                    <p class="text-muted lead">
+                        Bu oda size konforlu bir konaklama deneyimi sunuyor. @Model.Kapasite kişilik kapasitesi ve
+                        @(Model.OdaTip?.TipAd ?? "Standart") özellikleri ile keyfini çıkarın.
+                    </p>
+
+                    <div class="row mt-4">
+                        <div class="col-6 mb-2"><i class="bi bi-wifi text-primary me-2"></i>Ücretsiz WiFi</div>
+                        <div class="col-6 mb-2"><i class="bi bi-wind text-info me-2"></i>Klima</div>
+                        <div class="col-6 mb-2"><i class="bi bi-tv text-dark me-2"></i>Smart TV</div>
+                        <div class="col-6 mb-2"><i class="bi bi-safe text-warning me-2"></i>Kasa</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-5">
+            <div class="card border-0 shadow-lg rounded-4 p-4 sticky-top" style="top: 100px;">
+                <div class="text-center mb-4">
+                    <h4 class="fw-bold">Rezervasyon Oluştur</h4>
+                    <p class="text-muted small">Tarihleri seçin, ödeme adımına geçin.</p>
+                </div>
+
+                <div class="bg-light p-3 rounded-3 mb-4 border text-center">
+                    <div class="d-flex justify-content-between px-3">
+                        <span class="text-muted">Gecelik Fiyat:</span>
+                        <span class="fw-bold text-dark">@Model.Fiyat.ToString("C2")</span>
+                    </div>
+                    <hr>
+                    <div class="d-flex justify-content-between px-3 align-items-center">
+                        <span class="text-muted">TAHMİNİ TUTAR:</span>
+                        <h2 class="fw-bold text-success mb-0" id="toplamTutarText">0,00 ₺</h2>
+                    </div>
+                    <small class="text-muted" id="gunSayisiText">(Tarih Seçiniz)</small>
+                </div>
+
+                @if (TempData["Hata"] != null)
+                {
+                    <div class="alert alert-danger small rounded-3">
+                        <i class="bi bi-exclamation-circle me-1"></i> @TempData["Hata"]
+                    </div>
+                }
+
+                <form asp-controller="Odalars" asp-action="OdemeEkrani" method="post">
+                    <input type="hidden" name="OdaId" value="@Model.Id" />
+
+                    <div class="mb-3">
+                        <label class="fw-bold small">GİRİŞ TARİHİ</label>
+                        <input type="date" name="GirisTarihi" id="GirisTarihi" class="form-control py-2 border-2" required />
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="fw-bold small">ÇIKIŞ TARİHİ</label>
+                        <input type="date" name="CikisTarihi" id="CikisTarihi" class="form-control py-2 border-2" required />
+                    </div>
+
+                    @if (Context.Session.GetString("KullaniciId") != null)
+                    {
+                        <button type="submit" class="btn btn-primary btn-lg w-100 rounded-pill shadow fw-bold">
+                            ÖDEME EKRANINA GEÇ <i class="bi bi-arrow-right ms-2"></i>
+                        </button>
+                    }
+                    else
+                    {
+                        <a href="/Account/Login" class="btn btn-dark btn-lg w-100 rounded-pill shadow">
+                            GİRİŞ YAP VE REZERVE ET
+                        </a>
+                    }
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // --- CANLI FİYAT HESAPLAMA ---
+        const girisInput = document.getElementById('GirisTarihi');
+        const cikisInput = document.getElementById('CikisTarihi');
+        const toplamTutarText = document.getElementById('toplamTutarText');
+        const gunSayisiText = document.getElementById('gunSayisiText');
+
+        // Modelden gelen fiyatı al (Virgül hatasını önlemek için culture ayarı)
+        const gecelikFiyat = @Model.Fiyat.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture);
+
+        // Bugünün tarihini al
+        const bugun = new Date().toISOString().split('T')[0];
+        girisInput.min = bugun;
+
+        function hesapla() {
+            const d1 = new Date(girisInput.value);
+            const d2 = new Date(cikisInput.value);
+
+            if (d1 && d2 && d2 > d1) {
+                // Gün farkını bul
+                const fark = d2.getTime() - d1.getTime();
+                const gunSayisi = Math.ceil(fark / (1000 * 3600 * 24));
+
+                // Toplam tutarı hesapla
+                const toplam = gunSayisi * gecelikFiyat;
+
+                // Türkçe para formatına çevir
+                let trLira = new Intl.NumberFormat('tr-TR', { style: 'currency', currency: 'TRY' }).format(toplam);
+
+                toplamTutarText.innerText = trLira;
+                gunSayisiText.innerText = "(" + gunSayisi + " Gece)";
+            } else {
+                toplamTutarText.innerText = "0,00 ₺";
+                gunSayisiText.innerText = "(Lütfen geçerli tarih seçiniz)";
+            }
+        }
+
+        girisInput.addEventListener('change', function() {
+            // Giriş tarihi değişince, çıkış tarihinin minimumu giriş tarihi olur
+            cikisInput.min = this.value;
+            hesapla();
+        });
+
+        cikisInput.addEventListener('change', hesapla);
+    </script>
+}

@@ -1,0 +1,54 @@
+﻿@model OtelRezervasyonProject.Models.Oteller
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Yeni Otel Ekle";
+}
+
+<div class="container py-4">
+    <div class="col-lg-6 mx-auto">
+        <div class="card border-0 shadow-lg rounded-4 p-4">
+            <h3 class="fw-bold mb-4 text-center text-primary">Yeni Otel Kaydı</h3>
+
+            <form asp-action="OtelEkle" method="post">
+
+                <div class="mb-3">
+                    <label class="form-label fw-bold small">OTEL ADI</label>
+                    <input asp-for="OtelAd" class="form-control border-2 py-2" placeholder="Örn: Grand Hotel" required />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-bold small">ŞEHİR</label>
+                    <select asp-for="SehirId" class="form-select border-2 py-2" required>
+                        <option value="">Şehir Seçiniz...</option>
+                        @if (ViewBag.Sehirler != null)
+                        {
+                            foreach (var sehir in ViewBag.Sehirler)
+                            {
+                                <option value="@sehir.Id">@sehir.SehirAd</option>
+                            }
+                        }
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-bold small">YILDIZ SAYISI</label>
+                    <input asp-for="Yildiz" type="number" min="1" max="5" class="form-control border-2" value="3" required />
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label fw-bold small">OTEL GÖRSEL URL</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-white"><i class="bi bi-image"></i></span>
+                        <input asp-for="ResimUrl" class="form-control border-start-0" placeholder="https://..." />
+                    </div>
+                    <div class="form-text small text-muted">Otel dış görünüş fotoğraf linkini yapıştırın.</div>
+                </div>
+
+                <div class="d-grid gap-2">
+                    <button type="submit" class="btn btn-primary btn-lg rounded-pill shadow fw-bold">Kaydet</button>
+                    <a href="/Admin/Oteller" class="btn btn-light rounded-pill">İptal</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

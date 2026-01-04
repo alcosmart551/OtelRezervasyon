@@ -1,0 +1,205 @@
+﻿@model OtelRezervasyonProject.Models.OdemeViewModel
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Güvenli Ödeme";
+}
+
+<style>
+    /* Glassmorphism Kredi Kartı */
+    .credit-card {
+        background: linear-gradient(135deg, #1d2b64 0%, #243b55 100%);
+        border-radius: 20px;
+        padding: 30px;
+        color: white;
+        width: 100%;
+        max-width: 420px;
+        height: 250px;
+        margin: 0 auto 40px;
+        position: relative;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        border: 1px solid rgba(255,255,255,0.1);
+        backdrop-filter: blur(10px);
+        transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+        .credit-card:hover {
+            transform: rotateY(10deg) rotateX(5deg) scale(1.02);
+        }
+
+    .card-chip {
+        width: 55px;
+        height: 45px;
+        background: linear-gradient(135deg, #ffd700 0%, #daa520 100%);
+        border-radius: 8px;
+    }
+
+    .card-number-display {
+        font-size: 1.5rem;
+        letter-spacing: 4px;
+        margin: 30px 0;
+        font-family: 'Courier New', Courier, monospace; /* OCR fontu yoksa courier kullan */
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+    }
+
+    /* Ödeme Başarılı Animasyonu Overlay */
+    #loading-overlay {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(255,255,255,0.98);
+        z-index: 9999;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+    }
+
+    @@keyframes scaleUp {
+        from {
+            transform: scale(0);
+            opacity: 0;
+        }
+
+        to {
+            transform: scale(1);
+            opacity: 1;
+        }
+    }
+</style>
+
+<div id="loading-overlay">
+    <div id="status-content">
+        <div class="spinner-border text-primary" role="status" style="width: 5rem; height: 5rem;"></div>
+        <h3 class="mt-4 fw-bold">Ödemeniz İşleniyor...</h3>
+        <p class="text-muted">Bankanızdan onay bekleniyor, lütfen bekleyiniz.</p>
+    </div>
+</div>
+
+<div class="container mt-5 mb-5">
+    <div class="row g-5">
+        <div class="col-lg-7">
+            <div class="credit-card">
+                <div class="d-flex justify-content-between">
+                    <div class="card-chip shadow-sm"></div>
+                    <i class="bi bi-credit-card-2-front fs-1"></i>
+                </div>
+                <div class="card-number-display" id="v-number">**** **** **** ****</div>
+                <div class="d-flex justify-content-between">
+                    <div class="flex-grow-1">
+                        <small class="card-label d-block opacity-50" style="font-size: 0.7rem;">KART SAHİBİ</small>
+                        <span class="fs-6 fw-bold" id="v-name">AD SOYAD</span>
+                    </div>
+                    <div>
+                        <small class="card-label d-block opacity-50" style="font-size: 0.7rem;">GEÇERLİLİK</small>
+                        <span class="fs-6 fw-bold" id="v-expiry">MM/YY</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card shadow border-0 rounded-4 p-4">
+                <form asp-controller="Odalars" asp-action="OdemeOnayla" method="post" id="payment-form">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" asp-for="OdaId" />
+                    <input type="hidden" asp-for="GirisTarihi" />
+                    <input type="hidden" asp-for="CikisTarihi" />
+                    <input type="hidden" asp-for="ToplamTutar" />
+
+                    <div class="mb-4">
+                        <label class="form-label fw-bold small">Kart Sahibi</label>
+                        <input type="text" id="i-name" class="form-control form-control-lg border-2" placeholder="AD SOYAD" oninput="updateCard()" required />
+                    </div>
+                    <div class="mb-4">
+                        <label class="form-label fw-bold small">Kart Numarası</label>
+                        <input type="text" id="i-number" class="form-control form-control-lg border-2" placeholder="0000 0000 0000 0000" maxlength="19" oninput="updateCard()" required />
+                    </div>
+                    <div class="row">
+                        <div class="col-6 mb-4">
+                            <label class="form-label fw-bold small">S. Kullanma Tarihi</label>
+                            <input type="text" id="i-expiry" class="form-control form-control-lg border-2" placeholder="MM/YY" maxlength="5" oninput="updateCard()" required />
+                        </div>
+                        <div class="col-6 mb-4">
+                            <label class="form-label fw-bold small">CVV</label>
+                            <input type="text" class="form-control form-control-lg border-2" placeholder="***" maxlength="3" required />
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-success btn-lg w-100 fw-bold py-3 shadow-sm rounded-pill mt-2">
+                        GÜVENLİ ÖDEMEYİ TAMAMLA
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <div class="col-lg-5">
+            <div class="card shadow border-0 rounded-4 p-4 bg-light">
+                <h4 class="fw-bold mb-4 text-primary"><i class="bi bi-info-square me-2"></i>Özet Bilgiler</h4>
+
+                <div class="bg-white p-3 rounded-3 shadow-sm mb-3">
+                    <p class="mb-1 text-muted small">Konaklanacak Otel</p>
+                    <h5 class="fw-bold text-dark">@Model.OtelAdi</h5>
+                </div>
+
+                <div class="row mb-4">
+                    <div class="col-6 text-center border-end">
+                        <p class="mb-0 text-muted small">Giriş</p>
+                        <p class="fw-bold text-dark">@Model.GirisTarihi.ToString("dd.MM.yyyy")</p>
+                    </div>
+                    <div class="col-6 text-center">
+                        <p class="mb-0 text-muted small">Çıkış</p>
+                        <p class="fw-bold text-dark">@Model.CikisTarihi.ToString("dd.MM.yyyy")</p>
+                    </div>
+                </div>
+
+                <div class="text-center bg-primary text-white p-4 rounded-4 shadow">
+                    <p class="mb-1 opacity-75 small">ÖDENECEK TOPLAM</p>
+                    <h1 class="fw-bold mb-0">@Model.ToplamTutar.ToString("C2")</h1>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Kart Görseli Güncelleme
+    function updateCard() {
+        let name = document.getElementById('i-name').value;
+        let num = document.getElementById('i-number').value.replace(/\D/g, '');
+        let exp = document.getElementById('i-expiry').value.replace(/\D/g, '');
+
+        // Numara formatı (4'erli grup)
+        let formattedNum = num.replace(/(.{4})/g, '$1 ').trim();
+        document.getElementById('i-number').value = formattedNum;
+        document.getElementById('v-number').innerText = formattedNum || "**** **** **** ****";
+
+        // Tarih formatı (MM/YY)
+        if (exp.length >= 2) {
+            document.getElementById('i-expiry').value = exp.slice(0, 2) + '/' + exp.slice(2, 4);
+        }
+        document.getElementById('v-expiry').innerText = document.getElementById('i-expiry').value || "MM/YY";
+        document.getElementById('v-name').innerText = name.toUpperCase() || "AD SOYAD";
+    }
+
+    // Ödeme Başarılı Animasyonu
+    document.getElementById('payment-form').onsubmit = function(e) {
+        // Overlay'i göster
+        document.getElementById('loading-overlay').style.display = 'flex';
+
+        // 2 saniye sonra başarılı ikonuna dönüştür
+        setTimeout(() => {
+            document.getElementById('status-content').innerHTML = `
+                <i class="bi bi-check-circle-fill text-success" style="font-size: 6rem; animation: scaleUp 0.6s ease-out;"></i>
+                <h2 class="mt-4 fw-bold">Ödeme Başarılı!</h2>
+                <p class="text-muted fs-5">Rezervasyonunuz onaylandı. Yönlendiriliyorsunuz...</p>
+            `;
+        }, 2000);
+
+        // Formu 3.5 saniye sonra gönder
+        setTimeout(() => {
+            this.submit();
+        }, 4000);
+
+        return false; // Formun hemen gitmesini engelle (animasyon bitince gidecek)
+    };
+</script>

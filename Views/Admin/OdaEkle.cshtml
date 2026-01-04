@@ -1,0 +1,75 @@
+﻿@model OtelRezervasyonProject.Models.Odalars
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Yeni Oda Ekle";
+}
+
+<div class="container py-4">
+    <div class="col-lg-6 mx-auto">
+        <div class="card border-0 shadow-lg rounded-4 p-4">
+            <h3 class="fw-bold mb-4 text-center text-warning text-dark">Yeni Oda Tanımla</h3>
+
+            <form asp-action="OdaEkle" method="post">
+
+                <div class="mb-3">
+                    <label class="form-label fw-bold small">BAĞLI OLDUĞU OTEL</label>
+                    <select asp-for="OtelId" class="form-select border-2 py-2" required>
+                        <option value="">Otel Seçiniz...</option>
+                        @if (ViewBag.Oteller != null)
+                        {
+                            foreach (var otel in ViewBag.Oteller)
+                            {
+                                <option value="@otel.Id">@otel.OtelAd</option>
+                            }
+                        }
+                    </select>
+                </div>
+
+                <div class="row g-3 mb-3">
+                    <div class="col-md-6">
+                        <label class="form-label fw-bold small">ODA NO</label>
+                        <input asp-for="OdaNo" class="form-control border-2" placeholder="Örn: 101" required />
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-bold small">KAPASİTE</label>
+                        <input asp-for="Kapasite" type="number" class="form-control border-2" value="2" required />
+                    </div>
+                </div>
+
+                <div class="row g-3 mb-3">
+                    <div class="col-md-6">
+                        <label class="form-label fw-bold small">GECELİK FİYAT (TL)</label>
+                        <input asp-for="Fiyat" type="number" class="form-control border-2" placeholder="0.00" required />
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-bold small">ODA TİPİ</label>
+                        <select asp-for="OdaTipId" class="form-select border-2">
+                            <option value="">Tip Seçiniz...</option>
+                            @if (ViewBag.OdaTipleri != null)
+                            {
+                                foreach (var tip in ViewBag.OdaTipleri)
+                                {
+                                    <option value="@tip.Id">@tip.TipAd</option>
+                                }
+                            }
+                        </select>
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label fw-bold small">ODA GÖRSEL URL</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-white"><i class="bi bi-camera"></i></span>
+                        <input asp-for="ResimUrl" class="form-control border-start-0" placeholder="https://..." />
+                    </div>
+                    <div class="form-text small text-muted">Odanın içini gösteren fotoğraf linkini yapıştırın.</div>
+                </div>
+
+                <div class="d-grid gap-2">
+                    <button type="submit" class="btn btn-warning btn-lg rounded-pill shadow fw-bold">Odayı Kaydet</button>
+                    <a href="/Admin/Odalar" class="btn btn-light rounded-pill">İptal</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

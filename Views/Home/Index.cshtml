@@ -1,0 +1,127 @@
+﻿@model IEnumerable<OtelRezervasyonProject.Models.Oteller>
+@{
+    ViewData["Title"] = "Ana Sayfa";
+}
+
+<div class="bg-primary py-5 mb-5 text-white rounded-bottom-4 shadow position-relative overflow-hidden" style="background: linear-gradient(135deg, #0d6efd 0%, #0099ff 100%);">
+
+    <div class="container position-relative z-1">
+        <div class="text-center mb-5">
+            <h1 class="display-5 fw-bold mb-2">Mükemmel Konaklamayı Keşfet</h1>
+            <p class="lead opacity-75">Şehir, fiyat ve kaliteye göre sana en uygun oteli bul.</p>
+        </div>
+
+        <div class="card border-0 shadow-lg rounded-4 p-4">
+            <form asp-action="Index" method="get">
+                <div class="row g-3 align-items-end">
+
+                    <div class="col-lg-3 col-md-6">
+                        <label class="form-label text-dark fw-bold small">ANAHTAR KELİME</label>
+                        <input type="text" name="search" class="form-control bg-light border-0"
+                               placeholder="Otel adı..." value="@Context.Request.Query["search"]">
+                    </div>
+
+                    <div class="col-lg-2 col-md-6">
+                        <label class="form-label text-dark fw-bold small">ŞEHİR</label>
+                        <select name="sehirId" class="form-select bg-light border-0">
+                            <option value="">Tümü</option>
+                            @if (ViewBag.Sehirler != null)
+                            {
+                                foreach (var sehir in ViewBag.Sehirler)
+                                {
+                                    <option value="@sehir.Id">@sehir.SehirAd</option>
+                                }
+                            }
+                        </select>
+                    </div>
+
+                    <div class="col-lg-2 col-md-4">
+                        <label class="form-label text-dark fw-bold small">YILDIZ</label>
+                        <select name="yildiz" class="form-select bg-light border-0">
+                            <option value="">Farketmez</option>
+                            <option value="5">5 Yıldız</option>
+                            <option value="4">4 Yıldız</option>
+                            <option value="3">3 Yıldız</option>
+                        </select>
+                    </div>
+
+                    <div class="col-lg-3 col-md-8">
+                        <label class="form-label text-dark fw-bold small">FİYAT (TL)</label>
+                        <div class="input-group">
+                            <input type="number" name="minFiyat" class="form-control bg-light border-0" placeholder="Min" value="@Context.Request.Query["minFiyat"]">
+                            <input type="number" name="maxFiyat" class="form-control bg-light border-0" placeholder="Max" value="@Context.Request.Query["maxFiyat"]">
+                        </div>
+                    </div>
+
+                    <div class="col-lg-2 col-md-12 d-grid">
+                        <button type="submit" class="btn btn-warning fw-bold rounded-3 text-dark">
+                            ARA <i class="bi bi-search"></i>
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div class="container pb-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h3 class="fw-bold text-dark border-start border-4 border-primary ps-3 mb-0">Oteller</h3>
+        <span class="badge bg-light text-dark border px-3 py-2 rounded-pill">
+            @Model.Count() Otel Bulundu
+        </span>
+    </div>
+
+    @if (Model.Any())
+    {
+        <div class="row g-4">
+            @foreach (var item in Model)
+            {
+                <div class="col-md-6 col-lg-4">
+                    <div class="card border-0 shadow-sm h-100 rounded-4 overflow-hidden card-hover">
+                        <div class="position-relative">
+                            <img src="@(item.ResimUrl ?? "https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800&q=80")"
+                                 class="card-img-top" alt="@item.OtelAd" style="height: 220px; object-fit: cover;"
+                                 onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800&q=80';">
+
+                            <span class="badge bg-white text-dark position-absolute top-0 start-0 m-3 py-2 px-3 rounded-pill fw-bold shadow-sm">
+                                <i class="bi bi-geo-alt-fill text-danger me-1"></i> @(item.Sehir?.SehirAd ?? "Bilinmiyor")
+                            </span>
+                        </div>
+
+                        <div class="card-body p-4">
+                            <h5 class="card-title fw-bold mb-1">@item.OtelAd</h5>
+                            <div class="text-warning small mb-3">
+                                @for (int i = 0; i < item.Yildiz; i++)
+                                {
+                                    <i class="bi bi-star-fill"></i>
+                                }
+                            </div>
+
+                            <a href="/Odalars/OtelOdalar/@item.Id" class="btn btn-outline-primary w-100 rounded-pill fw-bold stretched-link">
+                                Odaları İncele
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="text-center py-5">
+            <h4 class="text-muted">Kriterlere uygun otel bulunamadı.</h4>
+            <a href="/" class="btn btn-primary rounded-pill mt-3">Filtreleri Temizle</a>
+        </div>
+    }
+</div>
+
+<style>
+    .card-hover {
+        transition: transform 0.2s ease;
+    }
+
+        .card-hover:hover {
+            transform: translateY(-5px);
+        }
+</style>
